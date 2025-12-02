@@ -1,0 +1,28 @@
+name: Deploy php app to Azure App Service
+
+on:
+  push:
+    branches: 
+      - main
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: set up php
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4" 
+      
+      - name: Run basic php lint
+        run: php -1 index.php
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name:
+          slot-name:
+          publish-profile:
+          package: .
