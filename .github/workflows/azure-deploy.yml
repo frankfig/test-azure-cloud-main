@@ -22,7 +22,6 @@ jobs:
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v2
         with:
-          app-name:
-          slot-name:
-          publish-profile:
+          app-name: app-cloud-in
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE}}
           package: .
